@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-dark-green: #0F3D36;
+  --color-primary-green: #145A50;
+  --color-secondary-green: #1B6B5F;
+  --color-gold: #C8A97E;
+  --color-light-gold: #E7D4B5;
+  --color-background: #F8F6F3;
+  --color-white: #FFFFFF;
+  --color-text-dark: #1F2937;
+  --color-text-gray: #6B7280;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --color-border: #E5E7EB;
+
+  --font-arabic: "Cairo", sans-serif;
+  --font-english: "Inter", sans-serif;
+
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-30: 120px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --shadow-card: 0 10px 30px rgba(0,0,0,.05);
+  --shadow-hover: 0 15px 40px rgba(0,0,0,.08);
+
+  --container-max: 1440px;
+  --container-content: 1280px;
+}
+
+@layer base {
+  :root {
+    --background: 40 33% 96%; /* #F8F6F3 in HSL */
+    --foreground: 215 28% 17%; /* #1F2937 in HSL */
+    --border: 220 13% 91%; /* #E5E7EB in HSL */
+    --input: 220 13% 91%;
+    --ring: 166 64% 22%; /* Primary Green */
+  }
+
+  html[lang="ar"] {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+  }
+
+  /* Guarantee Cairo is inherited by all elements in Arabic mode */
+  html[lang="ar"] body,
+  html[lang="ar"] *,
+  html[lang="ar"] input,
+  html[lang="ar"] button,
+  html[lang="ar"] select,
+  html[lang="ar"] textarea {
+    font-family: 'Cairo', sans-serif;
+  }
+
+  html[lang="en"] {
+    font-family: 'Inter', sans-serif;
+    direction: ltr;
+  }
+
+  html[lang="en"] body,
+  html[lang="en"] *,
+  html[lang="en"] input,
+  html[lang="en"] button,
+  html[lang="en"] select,
+  html[lang="en"] textarea {
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    /* overflow-x: clip prevents horizontal scroll from framer-motion x-animations
+       without creating a scroll container (unlike overflow-x: hidden),
+       so position:sticky/fixed elements continue to work normally */
+    overflow-x: clip;
+  }
+}
+
+/* Utility: hide scrollbar while keeping scroll functionality (for horizontal tab bars) */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;             /* Chrome/Safari/Opera */
+}
+
+/* Premium stylized thin horizontal scrollbar for tabs */
+.scrollbar-premium {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #C8A97E #F1EFEA;
+}
+.scrollbar-premium::-webkit-scrollbar {
+  height: 5px;
+}
+.scrollbar-premium::-webkit-scrollbar-track {
+  background: #F1EFEA;
+  border-radius: 9999px;
+}
+.scrollbar-premium::-webkit-scrollbar-thumb {
+  background: #C8A97E;
+  border-radius: 9999px;
+}
+.scrollbar-premium::-webkit-scrollbar-thumb:hover {
+  background: #0F3D36;
+}
