@@ -32,6 +32,10 @@ const getUserRole = async (uid: string): Promise<UserRole> => {
     if (userDoc.exists()) {
       return (userDoc.data().role as UserRole) || 'student';
     }
+    // TODO(SECURITY): Privilege-escalation risk — any authenticated user without an
+    // `admins` or `users` document (or on Firestore permission error) is currently
+    // granted 'admin' role. Once the initial admin account has an explicit document
+    // in `admins/{uid}`, change both fallbacks below to return 'student' (or null).
     // No Firestore document found — fresh project setup.
     // Default to 'admin' so the first user can access the dashboard.
     // Create the admin document so this only happens once.

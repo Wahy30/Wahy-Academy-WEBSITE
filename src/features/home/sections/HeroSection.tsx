@@ -13,7 +13,11 @@ export default function HeroSection() {
   if (isLoading) return <HeroSkeleton />;
   if (isError || !hero) return null;
 
-  const title = isAr ? hero.titleAr : hero.titleEn;
+  const title =
+    (isAr ? hero.titleAr : hero.titleEn) ||
+    (isAr
+      ? 'أكاديمية وحي لتحفيظ القرآن الكريم أونلاين'
+      : 'Wahy Academy for Online Quran Memorization');
   const subtitle = isAr ? hero.subtitleAr : hero.subtitleEn;
   const description = isAr ? hero.descriptionAr : hero.descriptionEn;
   const primaryBtnText = isAr ? hero.primaryButtonTextAr : hero.primaryButtonTextEn;
@@ -118,7 +122,7 @@ export default function HeroSection() {
                 <div className="absolute inset-0 rounded-full bg-[#C8A97E]/20 blur-3xl scale-125" />
                 <img
                   src={hero.logo}
-                  alt="Wahy Academy"
+                  alt={isAr ? 'شعار أكاديمية وحي لتحفيظ القرآن الكريم' : 'Wahy Academy Logo'}
                   className="relative z-10 w-64 h-64 lg:w-80 lg:h-80 object-contain drop-shadow-2xl"
                 />
               </div>

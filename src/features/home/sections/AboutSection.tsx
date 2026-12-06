@@ -31,7 +31,38 @@ export default function AboutSection() {
     );
   }
 
-  if (!about) return null;
+  if (!about) {
+    return (
+      <section className="py-20 bg-[#F8F6F3] overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-4 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <p className="text-[#C8A97E] font-semibold text-sm tracking-widest uppercase">
+              {isAr ? 'عن الأكاديمية' : 'About the Academy'}
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#0F3D36] leading-snug">
+              {isAr
+                ? 'أكاديمية وحي لتحفيظ القرآن الكريم وتعليم التجويد أونلاين'
+                : 'Wahy Academy for Online Quran Memorization and Tajweed'}
+            </h2>
+            <p className="text-[#6B7280] leading-relaxed text-base">
+              {isAr
+                ? 'تُعد أكاديمية وحي (وحي أكاديمي) منصة تعليمية متخصصة في تحفيظ القرآن الكريم وتعليم التجويد أونلاين للأطفال والكبار عن بعد، بإشراف معلمين ومعلمات متقنين لكتاب الله. نقدم برامج مرنة ومناهج واضحة تناسب جميع المستويات من التأسيس وتصحيح التلاوة إلى الحفظ والمراجعة المنتظمة.'
+                : 'Wahy Academy (Wahy Quran Academy) is an online Quran academy dedicated to online Quran memorization and Tajweed classes for kids and adults with qualified male and female Quran teachers.'}
+            </p>
+            <div className="pt-2">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 bg-[#0F3D36] hover:bg-[#145A50] text-white font-semibold px-7 py-3.5 rounded-[12px] transition-all duration-200 hover:shadow-lg text-sm"
+              >
+                {isAr ? 'تعرف على أكاديمية وحي' : 'Learn More About Wahy'}
+                <ChevronLeft size={18} className={isAr ? '' : 'rotate-180'} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-20 bg-[#F8F6F3] overflow-hidden">
@@ -83,18 +114,18 @@ export default function AboutSection() {
             {(about.visionAr || about.visionEn) && (
               <div className="space-y-4 mb-8">
                 <div className="p-4 rounded-2xl bg-white border border-[#E5E7EB]">
-                  <h4 className="font-bold text-[#0F3D36] mb-1 text-sm">
+                  <h3 className="font-bold text-[#0F3D36] mb-1 text-sm">
                     {isAr ? 'رؤيتنا' : 'Our Vision'}
-                  </h4>
+                  </h3>
                   <p className="text-[#6B7280] text-sm leading-relaxed">
                     {isAr ? about.visionAr : about.visionEn}
                   </p>
                 </div>
                 {(about.missionAr || about.missionEn) && (
                   <div className="p-4 rounded-2xl bg-white border border-[#E5E7EB]">
-                    <h4 className="font-bold text-[#0F3D36] mb-1 text-sm">
+                    <h3 className="font-bold text-[#0F3D36] mb-1 text-sm">
                       {isAr ? 'رسالتنا' : 'Our Mission'}
-                    </h4>
+                    </h3>
                     <p className="text-[#6B7280] text-sm leading-relaxed">
                       {isAr ? about.missionAr : about.missionEn}
                     </p>

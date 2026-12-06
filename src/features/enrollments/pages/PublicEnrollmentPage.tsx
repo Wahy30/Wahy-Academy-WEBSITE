@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import SeoHead from '@/shared/components/seo/SeoHead';
+import { SEO_PAGES } from '@/shared/seo/pages';
 import { motion } from 'framer-motion';
 import { CheckCircle2, ShieldCheck, PhoneCall, Mail, User, MapPin, Clock, BookOpen, Send, Loader2, Calendar } from 'lucide-react';
 import { useLanguageStore } from '@/shared/store/language.store';
@@ -110,12 +111,9 @@ export default function PublicEnrollmentPage() {
   return (
     <>
       <SeoHead
-        titleAr="التسجيل في الدورات والبرامج"
-        titleEn="Enroll in Courses"
-        descriptionAr="سجّل الآن في دورات وبرامج وحي أكاديمي لتحفيظ القرآن الكريم أو احجز حصتك التجريبية المجانية."
-        descriptionEn="Enroll in Wahy Academy Quran memorization courses or book your free trial lesson today."
+        {...SEO_PAGES.checkout}
         language={language}
-        url="/enroll"
+        url="/checkout"
       />
 
       {/* Header Banner */}

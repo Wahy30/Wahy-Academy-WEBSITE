@@ -48,7 +48,11 @@ export default function Header() {
         {/* Logo + Name */}
         <Link to="/" className="flex items-center gap-3">
           {navbar?.logo && (
-            <img src={navbar.logo} alt="Logo" className="h-12 w-12 object-contain" />
+            <img
+              src={navbar.logo}
+              alt={isAr ? (navbar?.academyNameAr || 'شعار وحي أكاديمي لتحفيظ القرآن') : (navbar?.academyNameEn || 'Wahy Academy Logo')}
+              className="h-12 w-12 object-contain"
+            />
           )}
           <span
             className={`font-bold text-xl transition-colors duration-300 ${

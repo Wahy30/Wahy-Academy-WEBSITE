@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import DashboardSidebar from '@/features/dashboard/components/DashboardSidebar';
 import DashboardHeader from '@/features/dashboard/components/DashboardHeader';
 import { useSidebarStore } from '@/shared/store/sidebar.store';
 import { useLanguageStore } from '@/shared/store/language.store';
+import SeoHead from '@/shared/components/seo/SeoHead';
 
 export default function DashboardLayout() {
   const { isCollapsed } = useSidebarStore();
   const { language } = useLanguageStore();
   const isRtl = language === 'ar';
+  const location = useLocation();
 
   // Track whether we're on a large screen
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -28,10 +30,18 @@ export default function DashboardLayout() {
   const marginStart = isDesktop ? (isCollapsed ? 72 : 280) : 0;
 
   return (
-    <div
-      className="min-h-screen bg-[#F8F6F3] flex"
-      dir={isRtl ? 'rtl' : 'ltr'}
-    >
+    <>
+      <SeoHead
+        titleAr="لوحة التحكم"
+        titleEn="Dashboard"
+        language={language}
+        url={location.pathname}
+        noIndex
+      />
+      <div
+        className="min-h-screen bg-[#F8F6F3] flex"
+        dir={isRtl ? 'rtl' : 'ltr'}
+      >
       {/* Sidebar — renders fixed desktop sidebar + mobile drawer with overlay */}
       <DashboardSidebar />
 
@@ -50,5 +60,6 @@ export default function DashboardLayout() {
         </main>
       </motion.div>
     </div>
+    </>
   );
 }

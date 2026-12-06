@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import SeoHead from '@/shared/components/seo/SeoHead';
+import { buildBreadcrumbJsonLd } from '@/shared/seo/config';
+import { SEO_PAGES } from '@/shared/seo/pages';
 import { motion } from 'framer-motion';
 import { ShieldCheck, FileText, CheckCircle2 } from 'lucide-react';
 import { useLanguageStore } from '@/shared/store/language.store';
@@ -35,15 +37,28 @@ export default function PublicLegalPage({ type }: Props) {
   const title = isAr ? content?.titleAr : content?.titleEn;
   const subtitle = isAr ? content?.subtitleAr : content?.subtitleEn;
 
+  const legalSeo = isPrivacy ? SEO_PAGES.privacy : SEO_PAGES.terms;
+  const legalPath = isPrivacy ? '/privacy' : '/terms';
+
   return (
     <>
       <SeoHead
-        titleAr={content?.titleAr || (isPrivacy ? 'سياسة الخصوصية' : 'الشروط والأحكام')}
-        titleEn={content?.titleEn || (isPrivacy ? 'Privacy Policy' : 'Terms & Conditions')}
-        descriptionAr={content?.subtitleAr || (isPrivacy ? 'سياسة الخصوصية وحماية البيانات في وحي أكاديمي' : 'الشروط والأحكام الخاصة بأكاديمية وحي')}
-        descriptionEn={content?.subtitleEn || (isPrivacy ? 'Privacy Policy for Wahy Academy' : 'Terms and Conditions for Wahy Academy')}
+        titleAr={content?.titleAr ? `${content.titleAr} | وحي أكاديمي` : legalSeo.titleAr}
+        titleEn={content?.titleEn ? `${content.titleEn} | Wahy Academy` : legalSeo.titleEn}
+        descriptionAr={(content?.subtitleAr || legalSeo.descriptionAr).slice(0, 155)}
+        descriptionEn={(content?.subtitleEn || legalSeo.descriptionEn).slice(0, 155)}
+        noBrandSuffix
         language={language}
-        url={isPrivacy ? '/privacy' : '/terms'}
+        url={legalPath}
+        jsonLd={buildBreadcrumbJsonLd([
+          { name: isAr ? 'الرئيسية' : 'Home', path: '/' },
+          {
+            name: isAr
+              ? (content?.titleAr || (isPrivacy ? 'سياسة الخصوصية' : 'الشروط والأحكام'))
+              : (content?.titleEn || (isPrivacy ? 'Privacy Policy' : 'Terms & Conditions')),
+            path: legalPath,
+          },
+        ])}
       />
 
       {/* Header Banner */}

@@ -5,6 +5,8 @@ import DashboardLayout from '@/app/layouts/DashboardLayout';
 import ProtectedRoute from '@/core/guards/ProtectedRoute';
 import { bootstrapAuth } from '@/firebase/auth.service';
 import PlaceholderPage from '@/features/dashboard/components/PlaceholderPage';
+import NotFoundPage from '@/shared/components/seo/NotFoundPage';
+import PlaceholderPublicPage from '@/shared/components/seo/PlaceholderPublicPage';
 
 // Public pages
 const HomePage = lazy(() => import('@/features/home/pages/HomePage'));
@@ -56,16 +58,56 @@ export default function AppRouter() {
 
           <Route path="/about" element={<AboutPage />} />
           <Route path="/teachers" element={<PublicTeachersPage />} />
-          <Route path="/teachers/:id" element={<div className="pt-24 text-center text-2xl text-[#0F3D36]">Teacher Detail — Coming Soon</div>} />
+          <Route
+            path="/teachers/:id"
+            element={
+              <PlaceholderPublicPage
+                titleAr="ملف المعلم"
+                titleEn="Teacher Profile"
+                headingAr="ملف المعلم — قريباً"
+                headingEn="Teacher Detail — Coming Soon"
+              />
+            }
+          />
           <Route path="/programs" element={<PublicProgramsPage />} />
           <Route path="/courses/:id" element={<PublicCourseDetailPage />} />
           <Route path="/checkout" element={<PublicEnrollmentPage />} />
           <Route path="/contact" element={<PublicContactPage />} />
           <Route path="/privacy" element={<PublicLegalPage type="privacy" />} />
           <Route path="/terms" element={<PublicLegalPage type="terms" />} />
-          <Route path="/faq" element={<div className="pt-24 text-center text-2xl text-[#0F3D36]">FAQ — Coming Soon</div>} />
-          <Route path="/search" element={<div className="pt-24 text-center text-2xl text-[#0F3D36]">Search — Coming Soon</div>} />
-          <Route path="/success" element={<div className="pt-24 text-center text-2xl text-[#0F3D36]">Success — Coming Soon</div>} />
+          <Route
+            path="/faq"
+            element={
+              <PlaceholderPublicPage
+                titleAr="الأسئلة الشائعة"
+                titleEn="FAQ"
+                headingAr="الأسئلة الشائعة — قريباً"
+                headingEn="FAQ — Coming Soon"
+              />
+            }
+          />
+          <Route
+            path="/search"
+            element={
+              <PlaceholderPublicPage
+                titleAr="البحث"
+                titleEn="Search"
+                headingAr="البحث — قريباً"
+                headingEn="Search — Coming Soon"
+              />
+            }
+          />
+          <Route
+            path="/success"
+            element={
+              <PlaceholderPublicPage
+                titleAr="تم بنجاح"
+                titleEn="Success"
+                headingAr="تم التسجيل بنجاح — قريباً"
+                headingEn="Success — Coming Soon"
+              />
+            }
+          />
         </Route>
 
         {/* ─── Auth Routes ─── */}
@@ -174,7 +216,7 @@ export default function AppRouter() {
         </Route>
 
         {/* ─── 404 ─── */}
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>
   );

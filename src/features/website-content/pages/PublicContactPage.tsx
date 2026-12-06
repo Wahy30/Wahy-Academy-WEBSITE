@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import SeoHead from '@/shared/components/seo/SeoHead';
+import { SITE_URL, buildBreadcrumbJsonLd } from '@/shared/seo/config';
+import { SEO_PAGES } from '@/shared/seo/pages';
 import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock, Send, Loader2, CheckCircle2, MessageSquare, Globe } from 'lucide-react';
 import { useLanguageStore } from '@/shared/store/language.store';
@@ -59,18 +61,29 @@ export default function PublicContactPage() {
   return (
     <>
       <SeoHead
-        titleAr="اتصل بنا"
-        titleEn="Contact Us"
-        descriptionAr="تواصل مع فريق أكاديمية وحي للقرآن الكريم والعلوم الشرعية للاستفسار عن الدورات والتسجيل."
-        descriptionEn="Get in touch with Wahy Academy for course inquiries, registration, and support."
+        {...SEO_PAGES.contact}
         language={language}
         url="/contact"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'ContactPage',
-          name: isAr ? 'اتصل بنا - وحي أكاديمي' : 'Contact Us - Wahy Academy',
-          url: 'https://wahyacademy.online/contact',
-        }}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: isAr ? SEO_PAGES.contact.titleAr : SEO_PAGES.contact.titleEn,
+            url: `${SITE_URL}/contact`,
+            mainEntity: {
+              '@type': 'EducationalOrganization',
+              name: isAr ? 'وحي أكاديمي' : 'Wahy Academy',
+              url: SITE_URL,
+              telephone: contact?.phone || undefined,
+              email: contact?.email || undefined,
+              address: (isAr ? contact?.addressAr : contact?.addressEn) || undefined,
+            },
+          },
+          buildBreadcrumbJsonLd([
+            { name: isAr ? 'الرئيسية' : 'Home', path: '/' },
+            { name: isAr ? 'تواصل معنا' : 'Contact Us', path: '/contact' },
+          ]),
+        ]}
       />
 
       {/* Hero Header */}
