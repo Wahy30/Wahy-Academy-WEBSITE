@@ -46,7 +46,7 @@ export default function AboutHero({ data, isLoading }: Props) {
           transition={{ duration: 0.6 }}
           className="text-white text-5xl md:text-6xl font-bold leading-tight mb-4"
         >
-          {title || (isAr ? 'من نحن' : 'About Us')}
+          {title || (isAr ? 'عن أكاديمية وحي لتحفيظ القرآن الكريم' : 'About Wahy Quran Academy')}
         </motion.h1>
 
         <motion.p

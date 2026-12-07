@@ -3,6 +3,8 @@ import { useLanguageStore } from '@/shared/store/language.store';
 import { useEffect, useState } from 'react';
 import { getAboutPageSettings } from '@/features/website-content/about.service';
 import type { AboutPageDocument } from '@/features/website-content/about.types';
+import { SITE_URL, buildBreadcrumbJsonLd } from '@/shared/seo/config';
+import { SEO_PAGES } from '@/shared/seo/pages';
 
 import AboutHero from '../sections/AboutHero';
 import AboutStory from '../sections/AboutStory';
@@ -34,23 +36,24 @@ export default function AboutPage() {
     loadData();
   }, []);
 
-  const aboutJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    name: isAr ? 'من نحن - وحي أكاديمي' : 'About Us - Wahy Academy',
-    description: isAr
-      ? 'تعرف على وحي أكاديمي ورسالتنا ورؤيتنا في تحفيظ القرآن الكريم'
-      : 'Learn about Wahy Academy, our mission and vision for Quran memorization education',
-    url: 'https://wahyacademy.online/about',
-  };
+  const aboutJsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: isAr ? SEO_PAGES.about.titleAr : SEO_PAGES.about.titleEn,
+      description: isAr ? SEO_PAGES.about.descriptionAr : SEO_PAGES.about.descriptionEn,
+      url: `${SITE_URL}/about`,
+    },
+    buildBreadcrumbJsonLd([
+      { name: isAr ? 'الرئيسية' : 'Home', path: '/' },
+      { name: isAr ? 'من نحن' : 'About Us', path: '/about' },
+    ]),
+  ];
 
   return (
     <>
       <SeoHead
-        titleAr="من نحن"
-        titleEn="About Us"
-        descriptionAr="تعرف على وحي أكاديمي ورسالتنا ورؤيتنا ومنهجيتنا في تحفيظ القرآن الكريم أونلاين بأساليب حديثة ومعتمدة."
-        descriptionEn="Learn about Wahy Academy, our mission, vision, and methodology in Quran memorization and Islamic education online."
+        {...SEO_PAGES.about}
         language={language}
         url="/about"
         type="website"

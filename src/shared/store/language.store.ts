@@ -11,7 +11,7 @@ interface LanguageStore {
 export const useLanguageStore = create<LanguageStore>()(
   persist(
     (set) => ({
-      language: 'en',
+      language: 'ar',
       setLanguage: (lang) => {
         set({ language: lang });
         document.documentElement.lang = lang;

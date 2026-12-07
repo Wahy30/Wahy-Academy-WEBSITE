@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import SeoHead from '@/shared/components/seo/SeoHead';
+import { SITE_URL, buildBreadcrumbJsonLd } from '@/shared/seo/config';
 import { motion } from 'framer-motion';
 import {
   Star, Clock, BookOpen, GraduationCap, Globe, Award, Video, ShieldCheck,
@@ -109,30 +110,70 @@ export default function PublicCourseDetailPage() {
   }
 
   const title = isAr ? course.titleAr : course.titleEn;
-  const description = isAr ? course.shortDescriptionAr : course.shortDescriptionEn;
+  const description = (isAr ? course.shortDescriptionAr : course.shortDescriptionEn || '').slice(0, 155);
+  const coursePath = `/courses/${course.id}`;
+  const courseUrl = `${SITE_URL}${coursePath}`;
+  const instructorName = instructor
+    ? isAr
+      ? instructor.nameAr
+      : instructor.nameEn
+    : undefined;
+
+  const avgRating =
+    approvedReviews.length > 0
+      ? Number(
+          (
+            approvedReviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) /
+            approvedReviews.length
+          ).toFixed(1)
+        )
+      : undefined;
 
   return (
     <>
       <SeoHead
-        titleAr={course.titleAr}
-        titleEn={course.titleEn}
-        descriptionAr={course.shortDescriptionAr}
-        descriptionEn={course.shortDescriptionEn}
+        titleAr={`${course.titleAr} | تحفيظ القرآن أونلاين`}
+        titleEn={`${course.titleEn} | Online Quran Course`}
+        descriptionAr={(course.shortDescriptionAr || '').slice(0, 155)}
+        descriptionEn={(course.shortDescriptionEn || '').slice(0, 155)}
         image={course.featuredImage || undefined}
-        url={`/programs/${course.slug || course.id}`}
+        imageAlt={title}
+        url={coursePath}
         type="article"
         language={language}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Course',
-          name: title,
-          description,
-          provider: {
-            '@type': 'EducationalOrganization',
-            name: 'Wahy Academy',
-            sameAs: 'https://wahyacademy.online',
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Course',
+            name: title,
+            description,
+            url: courseUrl,
+            provider: {
+              '@type': 'EducationalOrganization',
+              name: isAr ? 'وحي أكاديمي' : 'Wahy Academy',
+              url: SITE_URL,
+            },
+            instructor: instructorName
+              ? {
+                  '@type': 'Person',
+                  name: instructorName,
+                }
+              : undefined,
+            aggregateRating:
+              approvedReviews.length > 0 && avgRating
+                ? {
+                    '@type': 'AggregateRating',
+                    ratingValue: avgRating,
+                    reviewCount: approvedReviews.length,
+                  }
+                : undefined,
           },
-        }}
+          buildBreadcrumbJsonLd([
+            { name: isAr ? 'الرئيسية' : 'Home', path: '/' },
+            { name: isAr ? 'البرامج والدورات' : 'Programs', path: '/programs' },
+            { name: title, path: coursePath },
+          ]),
+        ]}
       />
 
       {/* Breadcrumb Header */}

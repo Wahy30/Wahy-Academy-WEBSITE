@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Eye, EyeOff, LogIn, AlertCircle } from 'lucide-react';
 import { loginWithEmail } from '@/firebase/auth.service';
 import { useLanguageStore } from '@/shared/store/language.store';
+import SeoHead from '@/shared/components/seo/SeoHead';
 
 const loginSchema = z.object({
   email: z.string().email('البريد الإلكتروني غير صحيح'),
@@ -49,10 +50,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div
-      className="min-h-screen bg-[#F8F6F3] flex items-center justify-center p-4"
-      dir={isAr ? 'rtl' : 'ltr'}
-    >
+    <>
+      <SeoHead
+        titleAr="تسجيل الدخول"
+        titleEn="Login"
+        language={language}
+        url="/auth/login"
+        noIndex
+      />
+      <div
+        className="min-h-screen bg-[#F8F6F3] flex items-center justify-center p-4"
+        dir={isAr ? 'rtl' : 'ltr'}
+      >
       <div className="w-full max-w-md">
         {/* Card */}
         <motion.div
@@ -167,5 +176,6 @@ export default function LoginPage() {
         </motion.div>
       </div>
     </div>
+    </>
   );
 }

@@ -298,6 +298,9 @@ export const HeroForm: React.FC = () => {
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1.5">Title (Ar)</label>
               <input {...register('titleAr')} dir="rtl" className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#0F3D36]/30 focus:border-[#0F3D36] transition bg-white" />
+              <p className="text-xs text-gray-500 mt-1" dir="rtl">
+                يُفضّل أن يتضمن العنوان الرئيسي عبارة «تحفيظ القرآن» لتحسين الظهور في نتائج البحث.
+              </p>
               {errors.titleAr && <p className="text-red-500 text-xs mt-1">{errors.titleAr.message}</p>}
             </div>
             <div>

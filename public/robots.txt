@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /dashboard
-Disallow: /login
+Disallow: /auth/login
+Disallow: /checkout
 
-Sitemap: https://wahyacademy.online/sitemap.xml
+Sitemap: https://www.wahyacademy.online/sitemap.xml

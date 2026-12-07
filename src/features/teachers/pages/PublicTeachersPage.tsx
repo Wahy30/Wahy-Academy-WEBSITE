@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import SeoHead from '@/shared/components/seo/SeoHead';
+import { SITE_URL, buildBreadcrumbJsonLd } from '@/shared/seo/config';
+import { SEO_PAGES } from '@/shared/seo/pages';
 import { motion } from 'framer-motion';
 import { useLanguageStore } from '@/shared/store/language.store';
 import { getTeachers } from '../services';
@@ -60,12 +62,30 @@ export default function PublicTeachersPage() {
   return (
     <>
       <SeoHead
-        titleAr="الكادر التعليمي"
-        titleEn="Our Teachers"
-        descriptionAr="تعرف على نخبة المعلمين والمحفظين المعتمدين في وحي أكاديمي لتعليم القرآن الكريم والعلوم الشرعية."
-        descriptionEn="Meet our team of qualified Quran teachers and certified instructors at Wahy Academy."
+        {...SEO_PAGES.teachers}
         language={language}
         url="/teachers"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: isAr ? 'معلمو ومعلمات القرآن الكريم في وحي أكاديمي' : 'Quran Teachers at Wahy Academy',
+            url: `${SITE_URL}/teachers`,
+            itemListElement: teachers.map((teacher, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              item: {
+                '@type': 'Person',
+                name: isAr ? teacher.nameAr : teacher.nameEn,
+                jobTitle: isAr ? teacher.titleAr : teacher.titleEn,
+              },
+            })),
+          },
+          buildBreadcrumbJsonLd([
+            { name: isAr ? 'الرئيسية' : 'Home', path: '/' },
+            { name: isAr ? 'المعلمون' : 'Teachers', path: '/teachers' },
+          ]),
+        ]}
       />
 
       {/* Hero Header */}
