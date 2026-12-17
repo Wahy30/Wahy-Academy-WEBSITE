@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import {
   SITE_URL,
@@ -77,29 +76,6 @@ export default function SeoHead({
         stripUndefined(item)
       )
     : [];
-
-  // Remove static fallback tags from index.html once Helmet mounts its page-specific tags
-  useEffect(() => {
-    const dedupe = (selector: string) => {
-      const nodes = Array.from(document.head.querySelectorAll(selector));
-      if (nodes.length <= 1) return;
-      for (const node of nodes) {
-        if (node.hasAttribute('data-static-seo')) {
-          node.remove();
-        }
-      }
-      const remaining = document.head.querySelectorAll(selector);
-      for (let i = 1; i < remaining.length; i++) {
-        remaining[i].remove();
-      }
-    };
-    const id = window.requestAnimationFrame(() => {
-      dedupe('title');
-      dedupe('meta[name="description"]');
-      dedupe('link[rel="canonical"]');
-    });
-    return () => window.cancelAnimationFrame(id);
-  }, [title, description, canonicalUrl]);
 
   return (
     <Helmet>
