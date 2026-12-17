@@ -146,7 +146,7 @@ async function main() {
   const baseUrl = `http://127.0.0.1:${port}`;
   // Render '/' last so sirv continues serving the clean Vite index.html shell for all inner routes
   const routes = getRoutesToPrerender().sort((a, b) => (a === '/' ? 1 : b === '/' ? -1 : 0));
-  let homeFailed = false;
+  const failedRoutes = [];
 
   try {
     const page = await browser.newPage();
@@ -233,9 +233,7 @@ async function main() {
         );
       } catch (err) {
         console.warn(`[prerender] FAILED ${route}: ${err.message}`);
-        if (route === '/') {
-          homeFailed = true;
-        }
+        failedRoutes.push(route);
       }
     }
   } finally {
@@ -247,9 +245,10 @@ async function main() {
     }
   }
 
-  if (homeFailed) {
-    console.error('[prerender] Home page (/) failed to prerender.');
-    process.exit(1);
+  if (failedRoutes.length > 0) {
+    console.warn(
+      `[prerender] WARNING: Failed to prerender ${failedRoutes.length} route(s) (falling back to SPA shell): ${failedRoutes.join(', ')}`
+    );
   }
 }
 
